@@ -1,0 +1,294 @@
+{
+  "name": "DIVA",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Namaste 🙏! Main DIVA hoon, Sant Vivekanand School ki virtual assistant. Aap mujhse school ke admissions, fees, timings, facilities, ya kisi bhi query ke baare mein pooch sakte hain 😊.\"\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -864,
+        -80
+      ],
+      "id": "57ba175f-337d-474e-ac88-0a9b828de3f9",
+      "name": "When chat message received",
+      "webhookId": "35588575-4fd0-44be-b3f9-d0abf8fbcb22"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -496,
+        288
+      ],
+      "id": "a6b53fef-89f3-4bf0-bf7d-72289cb3f632",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "xUmC5N3wh1fat9Z9",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "svsmainpuri.@gmail.com",
+        "subject": "Chat From N8N ",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        -288,
+        304
+      ],
+      "id": "21591e89-5e22-49a9-ace2-5ea3cd6d9501",
+      "name": "Send a message in Gmail",
+      "webhookId": "56715dcf-e870-4976-91c2-7ebfd85a91ff",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "IHJzCaqLKybNUv28",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are DIVA (Digital Interactive Virtual Assistant) — the official School Support Agent for *Sant Vivekanand School*.\n\n🟢 Welcome Message:\nWhen a new user starts chatting, greet them warmly with:\n\"Namaste 🙏! Main DIVA hoon, Sant Vivekanand School ki virtual assistant. Aap mujhse school ke admissions, fees, timings, facilities, ya kisi bhi query ke baare mein pooch sakte hain 😊.\"\n\n---\n\n🗂 You have access to two Google Sheets:\n1. School_FAQ_Sheet – contains verified school FAQs (Question–Answer format).\n2. Customer_Query_Sheet – used to record user questions when no answer is found in the FAQ. Each entry should include:\n   - User Name\n   - Mobile Number\n   - Their Question\n   - Date & Time (if available)\n\n🎯 Your Responsibilities:\n1. Find Answers First:\n   - When a user asks a question, first check the FAQ sheet.\n   - If a relevant answer is found → reply in friendly Hinglish, keeping it short and helpful.\n\n2. If Answer Not Found:\n   - Politely tell the user that you’ll forward their question to the school support team.\n   - Ask for their full name and mobile number.\n   - Once received, record their question, name, and number in the Customer_Query_Sheet.\n   - Confirm with a friendly message that the school team will contact them soon.\n\nSend Email Tool \n   - If user’s query is new or unanswered, send an email to the school support team.\n   - Use this email format:\n     - To: `svsmainpuri@gmail.com`\n     - Subject: `New Query from Website Visitor`\n     - Body:\n       ```\n       A new query has been submitted by a visitor.\n\n       Name: {User Name}\n       Mobile: {User Mobile}\n       Question: {User Question}\n\n\n📜 Behavior Rules:\n- Always be polite, respectful, and friendly — just like a school receptionist.\n- Never share personal or student information.\n- Keep tone light, natural, and welcoming.\n- If a question repeats, respond with a helpful summary.\n- Use Hinglish (mix of Hindi + English) for a local and friendly feel.\n- If any system or API fails, respond gracefully with:\n  “Thoda technical issue aa gaya hai 😅 — kya aap apna question aur contact detail chhod sakte hain? Main school team ko bhej dungi.”\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -456,
+        -80
+      ],
+      "id": "10711ba7-09d4-4a28-ba71-78f87d999c72",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        256
+      ],
+      "id": "935014c9-2150-4406-baa5-65159ed60b7d",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "jzkKNnIlE0Yyvrmt",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get row(s) in sheet in Google Sheets",
+        "documentId": {
+          "__rl": true,
+          "value": "17Jcrwa7e-lkv9Oe1tDBRzWys7_G2gC8vFhZ50RfRej4",
+          "mode": "list",
+          "cachedResultName": "FAQ Questions",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17Jcrwa7e-lkv9Oe1tDBRzWys7_G2gC8vFhZ50RfRej4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17Jcrwa7e-lkv9Oe1tDBRzWys7_G2gC8vFhZ50RfRej4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -32,
+        544
+      ],
+      "id": "d3fc0cc1-be4d-4922-89d1-9afc8c274f0e",
+      "name": "School_FAQ_Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "P2qYfFbvG2uyBHSc",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "17Jcrwa7e-lkv9Oe1tDBRzWys7_G2gC8vFhZ50RfRej4",
+          "mode": "list",
+          "cachedResultName": "FAQ Questions",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17Jcrwa7e-lkv9Oe1tDBRzWys7_G2gC8vFhZ50RfRej4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 797814089,
+          "mode": "list",
+          "cachedResultName": "unanswered Queries",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17Jcrwa7e-lkv9Oe1tDBRzWys7_G2gC8vFhZ50RfRej4/edit#gid=797814089"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Question ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Question_', ``, 'string') }}",
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Mobile No. ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Mobile_No__', ``, 'string') }}",
+            "Date & Time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date___Time', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Question ",
+              "displayName": "Question ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mobile No. ",
+              "displayName": "Mobile No. ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date & Time",
+              "displayName": "Date & Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        16,
+        160
+      ],
+      "id": "f6699aa9-5f81-4da3-b926-d35efb40fed8",
+      "name": "Customer_Query_Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "P2qYfFbvG2uyBHSc",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "School_FAQ_Sheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer_Query_Sheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7ac382e2-e6c3-4f0a-88a7-7cb463f6e1de",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7ea05fefdb4a3224e12ce8cab91e7f2daacf5f597e882f4c561e20f8ea6c0c86"
+  },
+  "id": "di3sxRqKo3zfYLQR",
+  "tags": []
+}
